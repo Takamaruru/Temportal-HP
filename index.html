@@ -355,50 +355,121 @@
         .screen {
             width: 100%;
             height: 100%;
-            background: var(--bg);
+            background: linear-gradient(160deg, #0F172A 0%, #020617 60%, #000 100%);
             border-radius: 34px;
             overflow: hidden;
             position: relative;
-            padding: 56px 18px 18px;
+            padding: 54px 12px 12px;
             display: flex;
             flex-direction: column;
-            gap: 14px;
+            gap: 10px;
         }
 
-        .screen-title {
-            font-size: 0.78rem;
-            font-weight: 600;
-            color: var(--text-muted);
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
+        .app-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 0 4px 10px;
+            border-bottom: 1px solid #1E293B;
         }
 
-        .screen-room {
-            font-size: 1.4rem;
+        .app-icon {
+            width: 30px;
+            height: 30px;
+            border-radius: 7px;
+            flex-shrink: 0;
+        }
+
+        .header-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .header-title {
+            color: #fff;
+            font-size: 0.82rem;
             font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            line-height: 1.2;
+        }
+
+        .header-title svg {
+            width: 9px;
+            height: 9px;
+            color: var(--text-muted);
+            flex-shrink: 0;
+        }
+
+        .header-meta {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 0.6rem;
+            color: var(--text-muted);
+            margin-top: 3px;
+        }
+
+        .header-meta svg {
+            width: 9px;
+            height: 9px;
+            flex-shrink: 0;
+        }
+
+        .header-meta .status-icon {
+            color: var(--success);
+            margin-left: 4px;
+        }
+
+        .status-conn {
+            color: var(--success);
+        }
+
+        .copy-btn {
+            background: #1E293B;
+            border: 1px solid #1E293B;
+            border-radius: 7px;
+            padding: 5px 8px;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.6rem;
+            color: #fff;
+            font-family: 'SF Mono', ui-monospace, Menlo, Consolas, monospace;
+            flex-shrink: 0;
+        }
+
+        .copy-btn svg {
+            width: 9px;
+            height: 9px;
         }
 
         .voice-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 10px;
-            margin-top: 8px;
+            gap: 8px;
+            padding: 0 2px;
         }
 
         .vc-tile {
-            background: rgba(30, 41, 59, 0.6);
-            border: 1px solid var(--border);
+            background: rgba(15, 23, 42, 0.55);
+            border: 1px solid #1E293B;
             border-radius: 14px;
-            padding: 14px 10px;
+            padding: 12px 8px 10px;
             display: flex;
             flex-direction: column;
             align-items: center;
             gap: 6px;
+            transition: border-color 0.25s, box-shadow 0.25s, background 0.25s;
         }
 
         .vc-tile.speaking {
-            border-color: var(--indigo);
-            box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.25);
+            border-color: var(--success);
+            border-width: 2px;
+            padding: 11px 7px 9px;
+            background: rgba(30, 41, 59, 0.7);
+            box-shadow: 0 0 16px rgba(74, 222, 128, 0.2);
         }
 
         .vc-avatar {
@@ -408,69 +479,140 @@
             display: grid;
             place-items: center;
             font-weight: 700;
-            font-size: 0.95rem;
+            font-size: 1rem;
+            color: #fff;
+            position: relative;
+        }
+
+        .vc-tile.speaking .vc-avatar {
+            box-shadow: 0 0 0 2.5px var(--success);
+        }
+
+        .gradient-pink {
+            background: linear-gradient(135deg, #EC4899, #F43F5E);
+        }
+
+        .gradient-blue {
+            background: linear-gradient(135deg, #3B82F6, #06B6D4);
+        }
+
+        .gradient-green {
+            background: linear-gradient(135deg, #10B981, #059669);
+        }
+
+        .gradient-purple {
+            background: linear-gradient(135deg, #9333EA, #6366F1);
+        }
+
+        .mic-badge,
+        .share-badge {
+            position: absolute;
+            width: 17px;
+            height: 17px;
+            border-radius: 50%;
+            border: 2px solid var(--bg);
+            display: grid;
+            place-items: center;
+        }
+
+        .mic-badge {
+            right: -3px;
+            bottom: -3px;
+            background: #1E293B;
+        }
+
+        .mic-badge.muted {
+            background: var(--danger);
+        }
+
+        .share-badge {
+            left: -3px;
+            bottom: -3px;
+            background: var(--indigo);
+        }
+
+        .mic-badge svg,
+        .share-badge svg {
+            width: 9px;
+            height: 9px;
             color: #fff;
         }
 
         .vc-name {
-            font-size: 0.78rem;
-            font-weight: 500;
-        }
-
-        .vc-bars {
-            display: flex;
-            gap: 2px;
-            height: 10px;
-            align-items: end;
-        }
-
-        .vc-bars span {
-            width: 3px;
-            background: var(--indigo);
-            border-radius: 2px;
-            animation: bars 1s ease-in-out infinite;
-        }
-
-        .vc-bars span:nth-child(2) {
-            animation-delay: 0.15s;
-        }
-
-        .vc-bars span:nth-child(3) {
-            animation-delay: 0.3s;
-        }
-
-        .vc-bars span:nth-child(4) {
-            animation-delay: 0.45s;
-        }
-
-        @keyframes bars {
-
-            0%,
-            100% {
-                height: 30%;
-            }
-
-            50% {
-                height: 100%;
-            }
-        }
-
-        .mic-bar {
-            margin-top: auto;
-            background: var(--gradient);
-            border-radius: 999px;
-            padding: 10px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 12px;
-            box-shadow: 0 4px 16px rgba(99, 102, 241, 0.4);
-        }
-
-        .mic-icon {
-            width: 22px;
-            height: 22px;
             color: #fff;
+            font-size: 0.74rem;
+            font-weight: 600;
+            line-height: 1.1;
+        }
+
+        .vc-self {
+            color: var(--indigo);
+            font-size: 0.56rem;
+            font-weight: 500;
+            line-height: 1;
+        }
+
+        .group-pill {
+            margin-top: 2px;
+            padding: 1px 6px;
+            font-size: 0.52rem;
+            font-weight: 600;
+            color: var(--purple);
+            background: rgba(147, 51, 234, 0.2);
+            border: 1px solid rgba(147, 51, 234, 0.5);
+            border-radius: 5px;
+        }
+
+        .app-footer {
+            margin-top: auto;
+            border-top: 1px solid #1E293B;
+            padding: 10px 2px 0;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            overflow-x: auto;
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        .app-footer::-webkit-scrollbar {
+            display: none;
+        }
+
+        .app-footer .mic-btn,
+        .app-footer .tool-btn,
+        .app-footer .leave-btn {
+            border: 1px solid #1E293B;
+            border-radius: 9px;
+            color: #fff;
+            background: #1E293B;
+            cursor: pointer;
+            flex-shrink: 0;
+            font-family: inherit;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 7px 9px;
+        }
+
+        .app-footer .mic-btn {
+            gap: 5px;
+            font-size: 0.62rem;
+            font-weight: 600;
+        }
+
+        .app-footer .mic-btn svg,
+        .app-footer .tool-btn svg,
+        .app-footer .leave-btn svg {
+            width: 12px;
+            height: 12px;
+            color: #fff;
+        }
+
+        .app-footer .leave-btn {
+            background: var(--danger);
+            border-color: var(--danger);
+            margin-left: auto;
         }
 
         section {
@@ -756,35 +898,129 @@
         <div class="device-stage reveal">
             <div class="device">
                 <div class="screen">
-                    <div class="screen-title">Room</div>
-                    <div class="screen-room">放課後ラウンジ</div>
+                    <div class="app-header">
+                        <img class="app-icon" src="icon.png" alt="" />
+                        <div class="header-info">
+                            <div class="header-title">
+                                放課後ラウンジ
+                                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                    <path
+                                        d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34a.9959.9959 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z" />
+                                </svg>
+                            </div>
+                            <div class="header-meta">
+                                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                    <path
+                                        d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z" />
+                                </svg>
+                                <span>4人</span>
+                                <svg class="status-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                    <path
+                                        d="M1 9l2 2c4.97-4.97 13.03-4.97 18 0l2-2C16.93 2.93 7.08 2.93 1 9zm8 8l3 3 3-3c-1.65-1.66-4.34-1.66-6 0zm-4-4l2 2c2.76-2.76 7.24-2.76 10 0l2-2C15.14 9.14 8.87 9.14 5 13z" />
+                                </svg>
+                                <span class="status-conn">接続中</span>
+                            </div>
+                        </div>
+                        <div class="copy-btn">
+                            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                <path
+                                    d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z" />
+                            </svg>
+                            <span>R-7K2X</span>
+                        </div>
+                    </div>
+
                     <div class="voice-grid">
                         <div class="vc-tile speaking">
-                            <div class="vc-avatar" style="background: linear-gradient(135deg,#EC4899,#F43F5E);">A</div>
+                            <div class="vc-avatar gradient-pink">
+                                A
+                                <span class="mic-badge">
+                                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                        <path
+                                            d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3-1.66 0-3 1.34-3 3v6c0 1.66 1.34 3 3 3zm5.91-3c-.49 0-.9.36-.98.85C16.52 14.2 14.47 16 12 16s-4.52-1.8-4.93-4.15c-.08-.49-.49-.85-.98-.85-.61 0-1.09.54-1 1.14.49 3 2.89 5.35 5.91 5.78V20h-2c-.55 0-1 .45-1 1s.45 1 1 1h6c.55 0 1-.45 1-1s-.45-1-1-1h-2v-2.08c3.02-.43 5.42-2.78 5.91-5.78.1-.6-.39-1.14-1-1.14z" />
+                                    </svg>
+                                </span>
+                            </div>
                             <div class="vc-name">あおい</div>
-                            <div class="vc-bars"><span></span><span></span><span></span><span></span></div>
+                            <div class="vc-self">あなた</div>
                         </div>
                         <div class="vc-tile">
-                            <div class="vc-avatar" style="background: linear-gradient(135deg,#3B82F6,#06B6D4);">K</div>
+                            <div class="vc-avatar gradient-blue">
+                                K
+                                <span class="mic-badge muted">
+                                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                        <path
+                                            d="M19 11h-1.7c0 .74-.16 1.43-.43 2.05l1.23 1.23c.56-.98.9-2.09.9-3.28zM15 11.16L15 11V5c0-1.66-1.34-3-3-3S9 3.34 9 5v.18L15 11.16zM4.27 3 3 4.27 9.01 10.28V11c0 1.66 1.33 3 2.99 3 .22 0 .44-.03.65-.08l1.66 1.66c-.71.33-1.5.52-2.31.52-2.76 0-5.3-2.1-5.3-5.1H5c0 3.41 2.72 6.23 6 6.72V21h2v-3.28l4.71 4.72L19 21.27 4.27 3z" />
+                                    </svg>
+                                </span>
+                            </div>
                             <div class="vc-name">けんた</div>
                         </div>
                         <div class="vc-tile">
-                            <div class="vc-avatar" style="background: linear-gradient(135deg,#10B981,#059669);">M</div>
+                            <div class="vc-avatar gradient-green">
+                                M
+                                <span class="mic-badge">
+                                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                        <path
+                                            d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3-1.66 0-3 1.34-3 3v6c0 1.66 1.34 3 3 3zm5.91-3c-.49 0-.9.36-.98.85C16.52 14.2 14.47 16 12 16s-4.52-1.8-4.93-4.15c-.08-.49-.49-.85-.98-.85-.61 0-1.09.54-1 1.14.49 3 2.89 5.35 5.91 5.78V20h-2c-.55 0-1 .45-1 1s.45 1 1 1h6c.55 0 1-.45 1-1s-.45-1-1-1h-2v-2.08c3.02-.43 5.42-2.78 5.91-5.78.1-.6-.39-1.14-1-1.14z" />
+                                    </svg>
+                                </span>
+                            </div>
                             <div class="vc-name">みお</div>
+                            <div class="group-pill">G:A1</div>
                         </div>
                         <div class="vc-tile speaking">
-                            <div class="vc-avatar" style="background: linear-gradient(135deg,#9333EA,#6366F1);">R</div>
+                            <div class="vc-avatar gradient-purple">
+                                R
+                                <span class="mic-badge">
+                                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                        <path
+                                            d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3-1.66 0-3 1.34-3 3v6c0 1.66 1.34 3 3 3zm5.91-3c-.49 0-.9.36-.98.85C16.52 14.2 14.47 16 12 16s-4.52-1.8-4.93-4.15c-.08-.49-.49-.85-.98-.85-.61 0-1.09.54-1 1.14.49 3 2.89 5.35 5.91 5.78V20h-2c-.55 0-1 .45-1 1s.45 1 1 1h6c.55 0 1-.45 1-1s-.45-1-1-1h-2v-2.08c3.02-.43 5.42-2.78 5.91-5.78.1-.6-.39-1.14-1-1.14z" />
+                                    </svg>
+                                </span>
+                                <span class="share-badge">
+                                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                        <path
+                                            d="M20 18c1.1 0 1.99-.9 1.99-2L22 6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2H0v2h24v-2h-4zm-7-3.53v-2.19c-2.78 0-4.61.85-6 2.72.56-2.67 2.11-5.33 6-5.87V7l4 3.73-4 3.74z" />
+                                    </svg>
+                                </span>
+                            </div>
                             <div class="vc-name">りく</div>
-                            <div class="vc-bars"><span></span><span></span><span></span><span></span></div>
                         </div>
                     </div>
-                    <div class="mic-bar">
-                        <svg class="mic-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-                            stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z" />
-                            <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
-                            <line x1="12" y1="19" x2="12" y2="22" />
-                        </svg>
+
+                    <div class="app-footer">
+                        <button class="mic-btn" type="button">
+                            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                <path
+                                    d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3-1.66 0-3 1.34-3 3v6c0 1.66 1.34 3 3 3zm5.91-3c-.49 0-.9.36-.98.85C16.52 14.2 14.47 16 12 16s-4.52-1.8-4.93-4.15c-.08-.49-.49-.85-.98-.85-.61 0-1.09.54-1 1.14.49 3 2.89 5.35 5.91 5.78V20h-2c-.55 0-1 .45-1 1s.45 1 1 1h6c.55 0 1-.45 1-1s-.45-1-1-1h-2v-2.08c3.02-.43 5.42-2.78 5.91-5.78.1-.6-.39-1.14-1-1.14z" />
+                            </svg>
+                            <span>マイクON</span>
+                        </button>
+                        <button class="tool-btn" type="button" title="画面共有" aria-label="画面共有">
+                            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                <path
+                                    d="M20 18c1.1 0 1.99-.9 1.99-2L22 6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2H0v2h24v-2h-4zm-7-3.53v-2.19c-2.78 0-4.61.85-6 2.72.56-2.67 2.11-5.33 6-5.87V7l4 3.73-4 3.74z" />
+                            </svg>
+                        </button>
+                        <button class="tool-btn" type="button" title="チャット" aria-label="チャット">
+                            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                <path
+                                    d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z" />
+                            </svg>
+                        </button>
+                        <button class="tool-btn" type="button" title="グループ" aria-label="グループ">
+                            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                <path
+                                    d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z" />
+                            </svg>
+                        </button>
+                        <button class="leave-btn" type="button" title="退室" aria-label="退室">
+                            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                <path
+                                    d="M10.09 15.59L11.5 17l5-5-5-5-1.41 1.41L12.67 11H3v2h9.67l-2.58 2.59zM19 3H5c-1.11 0-2 .9-2 2v4h2V5h14v14H5v-4H3v4c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z" />
+                            </svg>
+                        </button>
                     </div>
                 </div>
             </div>
