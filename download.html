@@ -328,6 +328,11 @@
     .container { padding: 30px 20px 60px; }
     .web-card { padding: 30px 22px; }
   }
+  .web-card h2 { display: flex; align-items: center; justify-content: center; gap: 8px; }
+  .web-card h2 svg { width: 1.2em; height: 1.2em; flex-shrink: 0; }
+  .info-box h3 { display: flex; align-items: center; gap: 8px; }
+  .info-box h3 svg { width: 1.2em; height: 1.2em; flex-shrink: 0; }
+  .dl-icon svg { width: 28px; height: 28px; color: #fff; }
 </style>
 </head>
 <body>
@@ -357,9 +362,9 @@
 <main class="container">
 
   <section class="web-card">
-    <h2>🌐 ブラウザですぐに試す</h2>
+    <h2><svg viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M323-111.5Q250-143 196-197t-85-127.5Q80-398 80-482t31-156.5Q142-711 196-765t127-84.5Q396-880 480-880t157 30.5Q710-819 764-765t85 126.5Q880-566 880-482t-31 157.5Q818-251 764-197t-127 85.5Q564-80 480-80t-157-31.5ZM480-138q35-36 58.5-82.5T577-331H384q14 60 37.5 108t58.5 85Zm-85-12q-25-38-43-82t-30-99H172q38 71 88 111.5T395-150Zm171-1q72-23 129.5-69T788-331H639q-13 54-30.5 98T566-151ZM152-391h159q-3-27-3.5-48.5T307-482q0-25 1-44.5t4-43.5H152q-7 24-9.5 43t-2.5 45q0 26 2.5 46.5T152-391Zm221 0h215q4-31 5-50.5t1-40.5q0-20-1-38.5t-5-49.5H373q-4 31-5 49.5t-1 38.5q0 21 1 40.5t5 50.5Zm275 0h160q7-24 9.5-44.5T820-482q0-26-2.5-45t-9.5-43H649q3 35 4 53.5t1 34.5q0 22-1.5 41.5T648-391Zm-10-239h150q-33-69-90.5-115T565-810q25 37 42.5 80T638-630Zm-254 0h194q-11-53-37-102.5T480-820q-32 27-54 71t-42 119Zm-212 0h151q11-54 28-96.5t43-82.5q-75 19-131 64t-91 115Z"/></svg>ブラウザですぐに試す</h2>
     <p>インストール不要。ブラウザを開いて、今すぐ使い始められます。</p>
-    <a href="https://temportal.koheiya-taka.com/" target="_blank" rel="noopener noreferrer" class="web-cta">
+    <a href="https://temportal.yoseatume.com/app" target="_blank" rel="noopener noreferrer" class="web-cta">
       Webアプリを開く
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg>
     </a>
@@ -369,7 +374,7 @@
 
     <div class="dl-card">
       <div class="dl-head">
-        <div class="dl-icon">📱</div>
+        <div class="dl-icon"><svg viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M260-40q-24.75 0-42.37-17.63Q200-75.25 200-100v-760q0-24 18-42t42-18h438q24.75 0 42.38 17.62Q758-884.75 758-860v150q18 3 30 16.95 12 13.96 12 31.63V-587q0 19-12 33t-30 17v437q0 24.75-17.62 42.37Q722.75-40 698-40H260Zm0-60h438v-760H260v760Zm0 0v-760 760Zm240-629q9-9 9-21t-9-21q-9-9-21-9t-21 9q-9 9-9 21t9 21q9 9 21 9t21-9Z"/></svg></div>
         <div class="dl-meta">
           <h3>iOS</h3>
           <div class="req">iOS 13.0 以降</div>
@@ -382,7 +387,7 @@
 
     <div class="dl-card">
       <div class="dl-head">
-        <div class="dl-icon">🤖</div>
+        <div class="dl-icon"><svg viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M40-240q10-105 64-191t139-140l-77-129q-9-14-4.5-30t18.5-24q14-9 30-5t24 18l80 133q38-16 79.5-24t86.5-8q45 0 86.5 8t79.5 24l80-133q8-14 24-18t30 5q14 8 18 24t-4 30l-77 129q85 54 139 140t64 191H40Zm680.5-151.5Q722-409 711-426t-27-22q-16-5-29 4t-15 26q-2 17 9 34t27.5 22.5Q693-356 706-365t14.5-26.5ZM284-362q16-5 27-22t9.5-34.5Q319-436 306-445t-29.5-3.5Q260-443 249-426t-9 34q2 17 15 26t29 4Z"/></svg></div>
         <div class="dl-meta">
           <h3>Android</h3>
           <div class="req">Android 5.0 (API 21) 以降</div>
@@ -395,7 +400,7 @@
 
     <div class="dl-card">
       <div class="dl-head">
-        <div class="dl-icon">🍎</div>
+        <div class="dl-icon"><svg viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M57-160q-23.51 0-40.26-17.63Q0-195.25 0-220h141q-24 0-42-18t-18-42v-500q0-24 18-42t42-18h678q24 0 42 18t18 42v500q0 24-18 42t-42 18h141q0 25-17.62 42.5Q924.75-160 900-160H57Zm447-32q10-10 10-24t-10-24q-10-10-24-10t-24 10q-10 10-10 24t10 24q10 10 24 10t24-10Zm-363-88h678v-500H141v500Zm0 0v-500 500Z"/></svg></div>
         <div class="dl-meta">
           <h3>macOS</h3>
           <div class="req">macOS 10.15 Catalina 以降</div>
@@ -408,7 +413,7 @@
 
     <div class="dl-card">
       <div class="dl-head">
-        <div class="dl-icon">🪟</div>
+        <div class="dl-icon"><svg viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M334-120v-60h86v-100H140q-24 0-42-18t-18-42v-440q0-24 18-42t42-18h680q24 0 42 18t18 42v440q0 24-18 42t-42 18H540v100h86v60H334ZM140-340h680v-440H140v440Zm0 0v-440 440Z"/></svg></div>
         <div class="dl-meta">
           <h3>Windows</h3>
           <div class="req">Windows 10 / 11 (64-bit)</div>
@@ -421,7 +426,7 @@
 
     <div class="dl-card">
       <div class="dl-head">
-        <div class="dl-icon">🐧</div>
+        <div class="dl-icon"><svg viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M140-160q-24 0-42-18t-18-42v-520q0-24 18-42t42-18h680q24 0 42 18t18 42v520q0 24-18 42t-42 18H140Zm0-60h680v-436H140v436Zm160-72-42-42 103-104-104-104 43-42 146 146-146 146Zm190 4v-60h220v60H490Z"/></svg></div>
         <div class="dl-meta">
           <h3>Linux</h3>
           <div class="req">Ubuntu 20.04+ / 主要ディストロ</div>
@@ -434,7 +439,7 @@
 
     <div class="dl-card">
       <div class="dl-head">
-        <div class="dl-icon">📦</div>
+        <div class="dl-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7.5 2 12l5 4.5M17 7.5l5 4.5-5 4.5M14 5l-4 14"/></svg></div>
         <div class="dl-meta">
           <h3>ソースコード</h3>
           <div class="req">Flutter SDK 3.3.0+</div>
@@ -448,7 +453,7 @@
   </div>
 
   <div class="info-box">
-    <h3>🔒 ご利用にあたって</h3>
+    <h3><svg viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M220-80q-24.75 0-42.37-17.63Q160-115.25 160-140v-434q0-24.75 17.63-42.38Q195.25-634 220-634h70v-96q0-78.85 55.61-134.42Q401.21-920 480.11-920q78.89 0 134.39 55.58Q670-808.85 670-730v96h70q24.75 0 42.38 17.62Q800-598.75 800-574v434q0 24.75-17.62 42.37Q764.75-80 740-80H220Zm0-60h520v-434H220v434Zm314.5-162.03Q557-324.06 557-355q0-30-22.67-54.5t-54.5-24.5q-31.83 0-54.33 24.5t-22.5 55q0 30.5 22.67 52.5t54.5 22q31.83 0 54.33-22.03ZM350-634h260v-96q0-54.17-37.88-92.08-37.88-37.92-92-37.92T388-822.08q-38 37.91-38 92.08v96ZM220-140v-434 434Z"/></svg>ご利用にあたって</h3>
     <ul>
       <li>マイクの使用許可が必要です（通話のため）</li>
       <li>会話の音声は録音・保存されません</li>
